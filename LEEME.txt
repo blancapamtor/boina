@@ -1,0 +1,24 @@
+BoinaType · web espécimen de la tipografía Boina
+
+CÓMO VERLA
+- Abre index.html en el navegador. Para subirla, sube la carpeta entera tal cual (sirve cualquier hosting estático: Netlify, GitHub Pages…).
+- Al abrirla, la trama cubre la pantalla y se disuelve (como la contaminación levantándose) hasta dejar ver la web. Un clic la salta.
+
+CÓMO PONER EL VÍDEO
+- Guarda el vídeo como assets/promo.mp4. La web lo detecta sola y quita el aviso "próximamente".
+
+ARCHIVOS
+- index.html · css/style.css · js/main.js
+- fonts/Boina-VF.woff2 (la que usa la web) y fonts/Boina-VF.ttf (botón de descarga)
+- fonts/inter-*.woff2: tipografía de apoyo para los textos (Inter, licencia OFL)
+
+NOTAS
+- El eje CONT se controla con font-variation-settings: "CONT" 0–100.
+- Datos de calidad del aire: Open-Meteo (gratuito, sin clave). CONT = índice europeo de calidad del aire (máx. 100). Si no hay conexión queda el control manual.
+
+
+NOTAS DE ESTA VERSIÓN
+- Primera pantalla: trama > título > subtítulo > animación, sin scroll.
+- La trama se genera en js/main.js con las reglas de la fuente (retícula, una forma y un color por nube, módulo máximo en el centro en 5 escalones, tres niveles, misma paleta), una distinta para cada zona.
+- El skyline se escribe directamente sobre el dibujo (clic y teclea). El mapa de teclas sólo ilumina la fila al pasar el cursor.
+- La ciudad se elige en un desplegable (lista PLACES en js/main.js).

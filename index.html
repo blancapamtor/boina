@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoinaType — Tipografía variable sobre la contaminación urbana</title>
+<meta name="description" content="Boina es una tipografía variable a color donde cada tecla es un edificio. Construye tu ciudad y mira cómo la cubre la contaminación real de la tuya.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/Boina-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('loading')</script>
+</head>
+<body>
+
+<!-- Pantalla de carga: la trama (la contaminación) se va disolviendo hasta dejar ver la web -->
+<div class="loader" id="loader" aria-hidden="true">
+  <canvas id="loaderCanvas"></canvas>
+  <p class="loader-cont">CONT <output id="loaderCont">100</output></p>
+</div>
+
+<div class="first">
+  <!-- cabecera: el título queda casi oculto bajo la trama; el cursor la va apartando -->
+  <div class="mast" id="mast">
+    <header class="top" id="inicio">
+      <p class="side l">Tipografía<br>variable</p>
+      <h1 class="title">BoinaType</h1>
+      <p class="side r">sobre la<br>contaminación<br>urbana</p>
+    </header>
+    <div class="band field" id="fBand" aria-hidden="true"></div>
+  </div>
+
+  <section class="hero" id="hero" aria-label="Animación de la tipografía">
+    <div class="hero-stage" aria-hidden="true"><div class="hero-text" id="heroText"></div></div>
+  </section>
+</div>
+
+<main>
+
+  <section class="intro" id="intro">
+    <div class="intro-text">
+      <p class="lead" aria-label="En las ciudades el aire está contaminado."><span aria-hidden="true">En <span class="city" id="leadCity">Madrid</span><br>el aire está contaminado.</span></p>
+      <p class="lead-sub">BoinaType muestra la contaminación de tu ciudad en tiempo real.</p>
+    </div>
+  </section>
+
+  <hr class="sep">
+
+  <section class="builder" id="construir">
+    <div class="builder-head">
+      <h2>Construye tu ciudad</h2>
+      <ol class="steps">
+        <li><b>Haz clic y teclea</b> para levantar tu ciudad. Cada tecla es un edificio.</li>
+        <li><b>Busca tu ciudad</b> en el buscador de abajo y selecciónala.</li>
+        <li><b>Su contaminación aparece en vivo</b> entre tus edificios.</li>
+      </ol>
+    </div>
+
+    <div class="canvas">
+      <div class="sky boina" id="sky"><span class="ed" id="ed" contenteditable="true" role="textbox" aria-label="Escribe para construir tu skyline" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">madrid1 io rio1</span></div>
+    </div>
+
+    <details class="map" id="map">
+      <summary><span class="plus" aria-hidden="true"></span><span>Qué es cada tecla</span><em class="tog"></em></summary>
+      <div class="map-body">
+        <p>Cada tecla es un edificio y cada fila marca su tipo. Dentro de cada fila conviven estilos de distintas partes del mundo, para que puedas construir la ciudad que más se parezca a la tuya.<br>Pasa el cursor por cada fila para descubrirlo.</p>
+        <div class="kb" id="kb"></div>
+        <p class="tip"><b>Truco:</b> escribe el nombre de una ciudad seguido de un 1 (<code>madrid1</code>, <code>barcelona1</code>, <code>londres1</code>, <code>nuevayork1</code>, <code>rio1</code> o <code>sidney1</code>) y tu ciudad aparece ya construida.</p>
+      </div>
+    </details>
+
+    <div class="data">
+      <div class="data-city">
+        <label class="label" for="place">Elige tu ciudad</label>
+        <div class="selectwrap">
+          <input id="place" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="placeSug" placeholder="Escribe cualquier ciudad del mundo">
+          <ul class="sug" id="placeSug" role="listbox" hidden></ul>
+        </div>
+      </div>
+
+      <div class="data-air" role="status" aria-live="polite">
+        <p class="label" id="airPlace">Aire ahora</p>
+        <div class="air-row">
+          <b class="num" id="aqiNum">—</b>
+          <div class="air-info">
+            <p class="label">Índice europeo (AQI)</p>
+            <p class="cat" id="aqiCat">Consultando…</p>
+          </div>
+          <ul class="air-list" id="airList"></ul>
+        </div>
+        <div class="track">
+          <label class="sr-only" for="cont">Eje Contaminación</label>
+          <input id="cont" type="range" min="0" max="100" value="0" step="1" tabindex="-1" aria-readonly="true" aria-label="Contaminación (CONT), según los datos de la ciudad">
+          <div class="track-labels"><span>0</span><span id="trackLabel">CONT 0</span><span>100</span></div>
+        </div>
+        <p class="note" id="airNote">Datos en directo de Open-Meteo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="video" id="video">
+    <div class="video-grid">
+      <div class="video-box" id="videoBox">
+        <video id="promo" controls preload="metadata" playsinline>
+          <source src="assets/promo.mp4" type="video/mp4">
+        </video>
+        <div class="video-ph" id="videoPh">
+          <div class="field vfield" id="fVideo" aria-hidden="true"></div>
+          <small>Vídeo promocional · próximamente</small>
+        </div>
+      </div>
+      <div class="video-text">
+        <h2>Los datos de contaminación son fríos. Boina los hace visibles.</h2>
+        <p>Boina representa la contaminación sobre una ciudad que construyes tú, para que la sientas más cerca.</p>
+        <a class="btn coral" href="fonts/Boina-VF.ttf" download>Descargar Boina ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="proyecto">
+    <div class="about-head">
+      <h2>En qué consiste Boina</h2>
+    </div>
+    <ol class="about-grid">
+      <li><p>Más de la mitad de la humanidad vive en ciudades y casi todos respiramos aire que supera lo que la salud recomienda. Aun así, la contaminación nos llega en cifras y gráficos fríos, y cuesta sentirla como nuestra.</p></li>
+      <li><p>Boina parte de una idea sencilla: que cada persona construya su propia ciudad. Es una tipografía en la que cada tecla es un edificio, así que escribir es ir componiendo, letra a letra, la ciudad más parecida a la tuya.</p></li>
+      <li><p>Entonces aparece la contaminación, en forma de nubes que cubren esa ciudad. Cambian según el aire real de la ciudad que elijas, y así la ves sobre un lugar que sientes tuyo.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-art field" id="fFoot" aria-hidden="true"></div>
+  <div class="foot-panel">
+  <div class="credits" id="creditos">
+    <div><p class="label">Diseño y tipografía</p><p>Blanca Pámpanas Torrecilla</p></div>
+    <div><p class="label">Licencia</p><p>SIL OFL 1.1</p></div>
+    <div><p class="label">Versión</p><p>Boina-VF 1.000</p></div>
+    <a class="btn coral" href="fonts/Boina-VF.ttf" download>Descargar TTF ↓</a>
+  </div>
+  <p class="copy">© 2026 Blanca Pámpanas Torrecilla · BoinaType · Datos: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
