@@ -9,6 +9,7 @@
 <link rel="preload" href="fonts/Boina-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('loading')</script>
+  <style>/* caja vacía al entrar: pista hasta que se hace clic */.sky{position:relative}.sky:has(.ed:empty:not(:focus))::after{content:"Haz clic y teclea";position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 14px var(--ui);color:var(--soft);pointer-events:none}</style>
 </head>
 <body>
 
@@ -56,7 +57,7 @@
     </div>
 
     <div class="canvas">
-      <div class="sky boina" id="sky"><span class="ed" id="ed" contenteditable="true" role="textbox" aria-label="Escribe para construir tu skyline" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">madrid1 io rio1</span></div>
+      <div class="sky boina" id="sky"><span class="ed" id="ed" contenteditable="true" role="textbox" aria-label="Escribe para construir tu skyline" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"></span></div>
     </div>
 
     <details class="map" id="map">
